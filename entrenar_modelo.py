@@ -33,6 +33,20 @@ df_cuest = cargar_hoja_google(url_cuest)
 df_obs["pct_saques_efectivos"] = (df_obs["Saques efectivos"] / df_obs["Saques realizados"]) * 100
 df_obs["pct_recepciones_correctas"] = (df_obs["Recepciones correctas"] / df_obs["Recepciones realizadas"]) * 100
 
+# Convertir columnas de texto a valores numéricos antes de operar
+cols_numericas = [
+    "Sesión", "Cantidad de saltos", "Saques realizados",
+    "Saques efectivos", "Recepciones realizadas", "Recepciones correctas"
+]
+for col in cols_numericas:
+    df_obs[col] = pd.to_numeric(df_obs[col], errors="coerce")
+
+df_obs = df_obs.dropna(subset=cols_numericas)
+
+# Cálculo de indicadores porcentuales (línea 33 en adelante)
+df_obs["pct_saques_efectivos"] = (df_obs["Saques efectivos"] / df_obs["Saques realizados"]) * 100
+df_obs["pct_recepciones_correctas"] = (df_obs["Recepciones correctas"] / df_obs["Recepciones realizadas"]) * 100
+
 # 2. Entrenamiento y Validación del Modelo (Regresión Lineal)
 X = df_obs[["Cantidad de saltos", "pct_recepciones_correctas"]]
 y = df_obs["pct_saques_efectivos"]
