@@ -29,21 +29,17 @@ def cargar_hoja_google(url):
 df_obs = cargar_hoja_google(url_obs)
 df_cuest = cargar_hoja_google(url_cuest)
 
-# Cálculo de indicadores porcentuales
-df_obs["pct_saques_efectivos"] = (df_obs["Saques efectivos"] / df_obs["Saques realizados"]) * 100
-df_obs["pct_recepciones_correctas"] = (df_obs["Recepciones correctas"] / df_obs["Recepciones realizadas"]) * 100
-
 # Convertir columnas de texto a valores numéricos antes de operar
 cols_numericas = [
     "Sesión", "Cantidad de saltos", "Saques realizados",
     "Saques efectivos", "Recepciones realizadas", "Recepciones correctas"
 ]
 for col in cols_numericas:
-    df_obs[col] = pd.to_numeric(df_obs[col], errors="coerce")
+    df_obs[col] = pd.to_numeric(df_obs[col].astype(str).str.strip(), errors="coerce")
 
 df_obs = df_obs.dropna(subset=cols_numericas)
 
-# Cálculo de indicadores porcentuales (línea 33 en adelante)
+# Cálculo de indicadores porcentuales
 df_obs["pct_saques_efectivos"] = (df_obs["Saques efectivos"] / df_obs["Saques realizados"]) * 100
 df_obs["pct_recepciones_correctas"] = (df_obs["Recepciones correctas"] / df_obs["Recepciones realizadas"]) * 100
 
@@ -105,4 +101,4 @@ axes[1].legend()
 
 plt.tight_layout()
 plt.savefig("graficos_resultados.png", dpi=300)
-print("Pipeline ML ejecutado correctamente.")
+print("Pipeline ML ejecutado correctamente.")c
