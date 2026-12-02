@@ -9,7 +9,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 # Toma el ID desde GitHub Secrets o usa el valor configurado aquí
-SHEET_ID = os.environ.get("SHEET_ID", "PEGA_AQUI_TU_SHEET_ID")
+SHEET_ID = os.environ.get("SHEET_ID", "10PidiZyWYDWcH6mKxawEyUUEKX8nbdzPcgfdxsoyZS4")
 
 url_obs = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Observacion"
 url_cuest = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Cuestionario"
