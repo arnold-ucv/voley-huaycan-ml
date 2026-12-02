@@ -101,4 +101,4 @@ axes[1].legend()
 
 plt.tight_layout()
 plt.savefig("graficos_resultados.png", dpi=300)
-print("Pipeline ML ejecutado correctamente.")c
+print("Pipeline ML ejecutado correctamente.")
