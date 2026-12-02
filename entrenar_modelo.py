@@ -15,20 +15,19 @@ url_obs = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:cs
 url_cuest = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Cuestionario"
 
 # 1. Extracción y limpieza (ETL)
-df_obs = pd.read_csv(url_obs, skiprows=3)
-df_obs = df_obs[df_obs["Código Jugadora"].astype(str).str.startswith("J")].copy()
+def cargar_hoja_google(url):
+    df_raw = pd.read_csv(url, header=None)
+    # Buscar en qué fila aparece el encabezado 'Código Jugadora'
+    fila_header = df_raw[df_raw.apply(lambda r: r.astype(str).str.contains("Código Jugadora").any(), axis=1)].index
+    if len(fila_header) == 0:
+        raise ValueError(f"No se encontró 'Código Jugadora'. Verifica que el Google Sheet esté compartido como 'Cualquier persona con el enlace (Lector)'. Columnas leídas: {df_raw.iloc[0].tolist()}")
+    idx = fila_header[0]
+    df = df_raw.iloc[idx + 1:].copy()
+    df.columns = df_raw.iloc[idx].str.strip()
+    return df[df["Código Jugadora"].astype(str).str.startswith("J")].copy()
 
-df_cuest = pd.read_csv(url_cuest, skiprows=3)
-df_cuest = df_cuest[df_cuest["Código Jugadora"].astype(str).str.startswith("J")].copy()
-
-cols_numericas = [
-    "Sesión", "Cantidad de saltos", "Saques realizados",
-    "Saques efectivos", "Recepciones realizadas", "Recepciones correctas"
-]
-for col in cols_numericas:
-    df_obs[col] = pd.to_numeric(df_obs[col], errors="coerce")
-
-df_obs = df_obs.dropna(subset=cols_numericas)
+df_obs = cargar_hoja_google(url_obs)
+df_cuest = cargar_hoja_google(url_cuest)
 
 # Cálculo de indicadores porcentuales
 df_obs["pct_saques_efectivos"] = (df_obs["Saques efectivos"] / df_obs["Saques realizados"]) * 100
