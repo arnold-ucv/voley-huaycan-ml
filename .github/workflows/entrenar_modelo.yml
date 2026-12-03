@@ -13,6 +13,8 @@ concurrency:
 jobs:
   ejecutar-ml:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -26,12 +28,12 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Ejecutar ETL y Regresión Lineal
+      - name: Ejecutar ETL y Modelos ML (Regresión Lineal y Random Forest)
         run: python entrenar_modelo.py
 
       - name: Guardar resultados actualizados en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add metricas_actuales.json dataset_procesado.csv graficos_resultados.png
+          git add metricas_actuales.json dataset_procesado.csv predicciones_prueba.csv graficos_resultados.png
           git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática de modelo ML [skip ci]" && git push)
