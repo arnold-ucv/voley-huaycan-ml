@@ -861,8 +861,7 @@ imp_series = pd.Series(
 imp_series.plot(
     kind="barh",
     ax=axes[2],
-    color="#2B6CB0
-"
+    color="#2B6CB0"
 )
 
 axes[2].set_title(
